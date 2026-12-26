@@ -13,3 +13,8 @@ local.properties
 # NOTE: the Gradle wrapper (gradlew, gradlew.bat, gradle/wrapper/*) is ~70 KB
 # and IS committed on purpose -- it's what lets anyone build with the exact
 # pinned Gradle version and no system Gradle install.
+
+# clangd-ready: compilation database links, cache and workspace config (never versioned)
+compile_commands.json
+.cache/
+.clangd
