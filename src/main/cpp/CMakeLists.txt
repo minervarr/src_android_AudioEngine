@@ -2,11 +2,10 @@ cmake_minimum_required(VERSION 3.22.1)
 
 project("matrix_audio")
 
-# Repo layout: shared C++ core in <repo>/core, IO backends in <repo>/backends,
-# vendored libusb in <repo>/third_party/libusb. This file sits five levels deep
-# (platform/android/src/main/cpp), hence the ../ chain to the repo root.
-set(AE_ROOT        ${CMAKE_CURRENT_SOURCE_DIR}/../../../../..)
-set(AE_CORE        ${AE_ROOT}/core)
+# The essential library is the submodule src_AudioEngine at the root of this repository; this file sits three levels
+# below that root (src/main/cpp). The library's own root holds src/ and include/ (there is no core/ folder).
+set(AE_ROOT        ${CMAKE_CURRENT_SOURCE_DIR}/../../../src_AudioEngine)
+set(AE_CORE        ${AE_ROOT})
 set(AE_API         ${AE_ROOT}/api)
 set(AE_BACKENDS    ${AE_ROOT}/backends)
 set(AE_THIRD_PARTY ${AE_ROOT}/third_party)
